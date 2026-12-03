@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the Dash — one shared place for you and your nearly-grown kids</title>
+<meta name="description" content="The insurance card, the tax forms, what they owe this month, and where everyone needs to be. One shared place for parents and kids who are almost on their own.">
+<meta property="og:title" content="Check the Dash">
+<meta property="og:description" content="One shared place for parents and kids who are almost on their own.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf8f0; --paper: #ffffff; --cream-2: #f5ead4; --ink: #1f1813; --ink-soft: #4a3d33;
+    --soft: #d4b896; --border-soft: #e5d8c0; --poppy: #c9603a; --poppy-deep: #a8492a;
+    --mustard: #e8b84a; --green: #2d7a55; --blue: #3d6fb4;
+    --sage-bg: #eef5e4; --sage-border: #9ab88a; --sage-ink: #2a3d20;
+    --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(40px, 6vw, 68px); }
+  h2 { font-size: clamp(30px, 4vw, 44px); }
+  h3 { font-size: 24px; }
+  em { font-style: italic; color: var(--poppy-deep); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Header */
+  header { padding: 22px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .wordmark { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--ink); text-decoration: none; }
+  .wordmark span { color: var(--poppy); font-style: italic; }
+  .btn { display: inline-block; background: var(--ink); color: var(--bg); font: 600 16px var(--sans); padding: 13px 22px; border: 0; border-radius: 999px; text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: var(--poppy-deep); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  /* Hero */
+  .hero { padding: 40px 0 80px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+  .eyebrow { font: 600 14px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--poppy-deep); margin-bottom: 18px; }
+  .lede { font-size: 20px; color: var(--ink-soft); margin: 22px 0 30px; max-width: 34em; }
+
+  /* Waitlist form */
+  .signup { display: flex; gap: 10px; flex-wrap: wrap; max-width: 520px; }
+  .signup input[type=email] { flex: 1 1 240px; font: 500 17px var(--sans); color: var(--ink); background: var(--paper); border: 1.5px solid var(--soft); border-radius: 999px; padding: 13px 20px; }
+  .signup .trap { position: absolute; left: -9999px; }
+  .fineprint { font-size: 14px; color: var(--ink-soft); margin-top: 12px; }
+  .fineprint a { color: inherit; }
+  .form-msg { margin-top: 12px; font-weight: 600; min-height: 1.6em; }
+  .form-msg.ok { color: var(--green); }
+  .form-msg.err { color: var(--poppy-deep); }
+
+  /* Mock dash */
+  .dash { background: var(--paper); border: 1px solid var(--border-soft); border-radius: 22px; padding: 22px; box-shadow: 0 30px 60px -30px rgba(80, 50, 20, .35); transform: rotate(1.2deg); }
+  .dash-top { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dotted var(--soft); padding-bottom: 14px; margin-bottom: 16px; }
+  .dash-top strong { font-family: var(--serif); font-size: 22px; }
+  .dash-top span { font-size: 13px; font-weight: 600; background: var(--sage-bg); color: var(--sage-ink); border: 1px solid var(--sage-border); border-radius: 999px; padding: 3px 10px; }
+  .dash h4 { font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin: 16px 0 8px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--bg); margin-bottom: 6px; font-size: 15px; font-weight: 500; }
+  .row small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+  .row .tag { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .row .tag.pay { background: var(--ink); color: var(--bg); border-radius: 999px; padding: 5px 12px; }
+  .row .tag.done { color: var(--green); }
+  .row .date { font-family: var(--serif); font-weight: 600; color: var(--poppy-deep); min-width: 52px; }
+  .row .left { display: flex; gap: 12px; align-items: center; }
+
+  /* Sound familiar */
+  .familiar { background: var(--cream-2); padding: 72px 0; }
+  .familiar .wrap { text-align: center; }
+  .texts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 36px 0 34px; text-align: left; }
+  .bubble { background: var(--paper); border-radius: 20px 20px 20px 6px; padding: 18px 20px; font-size: 18px; font-weight: 500; box-shadow: 0 8px 20px -14px rgba(80, 50, 20, .4); }
+  .bubble small { display: block; font-size: 13px; font-weight: 400; color: var(--ink-soft); margin-top: 6px; }
+  .answer { font-family: var(--serif); font-size: clamp(28px, 4vw, 40px); font-weight: 600; }
+
+  /* Features */
+  .features { padding: 88px 0; }
+  .features .intro { max-width: 640px; margin-bottom: 44px; }
+  .features .intro p { color: var(--ink-soft); margin-top: 14px; font-size: 19px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: var(--paper); border: 1px solid var(--border-soft); border-radius: 20px; padding: 28px; }
+  .card .num { font: italic 600 18px var(--serif); color: var(--poppy-deep); margin-bottom: 10px; }
+  .card p { color: var(--ink-soft); margin-top: 10px; }
+  .card.cal { position: relative; overflow: hidden; }
+  .card.cal img { position: absolute; top: 6px; right: 6px; width: 96px; }
+  .card.cal h3 { padding-right: 70px; }
+  .own { margin-top: 22px; background: var(--sage-bg); border: 1px solid var(--sage-border); color: var(--sage-ink); border-radius: 20px; padding: 26px 28px; display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; }
+  .own h3 { flex: 0 0 auto; }
+  .own p { flex: 1 1 320px; }
+
+  /* Free checklist */
+  .freebie { padding: 0 0 88px; }
+  .freebie .wrap > div { min-width: 0; }
+  .freebie .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .freebie .wrap { background: var(--sage-bg); border: 1px solid var(--sage-border); border-radius: 24px; padding: 40px; max-width: 1072px; }
+  .freebie p { color: var(--sage-ink); }
+  .freebie h2 + p { margin-top: 12px; }
+  .form-msg a { color: inherit; }
+
+  /* Promises */
+  .promises { padding: 0 0 88px; }
+  .promises ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 30px; }
+  .promises li { border-top: 3px solid var(--mustard); padding-top: 14px; font-weight: 600; }
+  .promises li span { display: block; font-weight: 400; color: var(--ink-soft); font-size: 15px; margin-top: 4px; }
+
+  /* Final CTA */
+  .cta { background: var(--ink); color: var(--bg); padding: 80px 0; text-align: center; }
+  .cta p { color: #e9dcc6; margin: 14px auto 28px; max-width: 32em; font-size: 19px; }
+  .cta .signup { margin: 0 auto; justify-content: center; }
+  .cta .btn { background: var(--mustard); color: var(--ink); }
+  .cta .btn:hover { background: #f2c964; }
+  .cta .fineprint { color: #e9dcc6; }
+  .cta .form-msg.ok { color: #a9dcbf; }
+  .cta .form-msg.err { color: #f4b59d; }
+  footer { padding: 26px 0; font-size: 14px; color: var(--ink-soft); text-align: center; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .dash { transform: none; }
+    .texts, .cards { grid-template-columns: 1fr; }
+    .freebie .wrap { grid-template-columns: 1fr; gap: 24px; padding: 28px 24px; margin: 0 24px; }
+    .promises ul { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding-bottom: 56px; }
+    .features { padding: 64px 0; }
+  }
+  @media (max-width: 480px) {
+    header .btn { display: none; }
+    .promises ul { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="/">Check the <span>Dash</span></a>
+    <a class="btn" href="#join">Join the waitlist</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" id="eyebrow">For parents of nearly-grown kids</p>
+        <h1>For the kid who's <em>almost</em> on their own.</h1>
+        <p class="lede">One shared place for the things they keep asking you for: the insurance card, the tax forms, what they owe this month, and where everyone needs to be.</p>
+        <form class="signup" novalidate>
+          <label class="visually-hidden" for="email-top">Email address</label>
+          <input id="email-top" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Join the waitlist</button>
+        </form>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <p class="fineprint">We're building it now. Join and get our free <a href="#checklist">Turning 18 Checklist</a>.</p>
+      </div>
+
+      <div class="dash" aria-label="Example of a kid's page on Check the Dash">
+        <div class="dash-top"><strong>Sam's dash</strong><span>Shared by Mom</span></div>
+
+        <h4>Coming up</h4>
+        <div class="row"><div class="left"><span class="date">Dec 12</span><div>Dentist, 3:30 pm</div></div></div>
+        <div class="row"><div class="left"><span class="date">Dec 19</span><div>Flight home<small>Lands 6:05 pm</small></div></div></div>
+
+        <h4>Documents</h4>
+        <div class="row"><div>Car insurance card<small>Good through June 2027</small></div><span class="tag">Open</span></div>
+        <div class="row"><div>Health insurance card</div><span class="tag">Open</span></div>
+
+        <h4>Your share</h4>
+        <div class="row"><div>Car insurance<small>$87 due Dec 15</small></div><span class="tag pay">Pay on Venmo</span></div>
+        <div class="row"><div>Phone plan<small>$35 for November</small></div><span class="tag done">Paid ✓</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="familiar">
+    <div class="wrap">
+      <h2>Sound familiar?</h2>
+      <div class="texts">
+        <div class="bubble">Can you send me the insurance card again?<small>At the pharmacy counter, 4:52 pm</small></div>
+        <div class="bubble">How much do I owe you for the phone?<small>Three weeks after you told them</small></div>
+        <div class="bubble">Wait, when is my dentist appointment?<small>The morning of</small></div>
+      </div>
+      <p class="answer">Now there's one answer: <em>“Check the dash.”</em></p>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Three things, shared the right way.</h2>
+        <p>Not another chore chart. Check the Dash is for the in-between years, when they're driving, working, and filing taxes, but you're still the one who knows where everything is.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <p class="num">One</p>
+          <h3>Documents they can find</h3>
+          <p>Insurance cards, tax forms, the lease, the car registration. Put each one on the right kid's page once, and they can pull it up themselves from then on.</p>
+        </div>
+        <div class="card cal">
+          <img src="assets/calendar.webp" alt="" width="96" height="96">
+          <p class="num">Two</p>
+          <h3>A calendar that reaches them</h3>
+          <p>Keep using the Google or Apple calendar you already have. Share just the events that matter to each kid, and see who it went to.</p>
+        </div>
+        <div class="card">
+          <p class="num">Three</p>
+          <h3>Who owes what</h3>
+          <p>Their share of the car insurance, the phone plan, the family streaming bill. They see what's due, pay you on Venmo, and mark it paid.</p>
+        </div>
+      </div>
+      <div class="own">
+        <h3>Their own login.</h3>
+        <p>Each kid signs in and sees only their own page. You see everything and decide what gets shared.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="freebie" id="checklist">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Free download</p>
+        <h2>The Turning 18 Checklist</h2>
+        <p>The day they turn 18, your automatic access to their medical, school and money information ends. This two-page checklist covers the forms to sign, the accounts to change, and the documents you should both be able to find.</p>
+      </div>
+      <div>
+        <form class="signup" novalidate>
+          <label class="visually-hidden" for="email-checklist">Email address</label>
+          <input id="email-checklist" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Get the checklist</button>
+        </form>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <p class="fineprint">You'll get the checklist right away, and a note when Check the Dash is ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="promises">
+    <div class="wrap">
+      <h2>What we promise.</h2>
+      <ul>
+        <li>No ads<span>Not now, not later.</span></li>
+        <li>We never sell your data<span>Your family's information is not our product.</span></li>
+        <li>Parents are in charge<span>You hold the account and invite your kids.</span></li>
+        <li>For ages 13 and up<span>Built for teens and young adults.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta" id="join">
+    <div class="wrap">
+      <h2>Be one of the first families.</h2>
+      <p>Leave your email and we'll write when Check the Dash is ready to try.</p>
+      <form class="signup" novalidate>
+        <label class="visually-hidden" for="email-bottom">Email address</label>
+        <input id="email-bottom" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+      <p class="fineprint">We'll only email you about Check the Dash. Unsubscribe any time.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Check the Dash</div></footer>
+
+<script>
+  // The same page serves all four domains. Greet moms and dads by name.
+  var host = location.hostname.replace(/^www\./, "");
+  var eyebrow = document.getElementById("eyebrow");
+  if (host === "momsdashboard.com") eyebrow.textContent = "For moms of nearly-grown kids";
+  if (host === "dadsdashboard.com") eyebrow.textContent = "For dads of nearly-grown kids";
+
+  document.querySelectorAll("form.signup").forEach(function (form) {
+    var msg = form.nextElementSibling;
+    var button = form.querySelector("button");
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var email = form.email.value.trim();
+      msg.className = "form-msg";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        msg.textContent = "Please enter a valid email address.";
+        msg.classList.add("err");
+        form.email.focus();
+        return;
+      }
+      button.disabled = true;
+      msg.textContent = "Adding you…";
+      try {
+        var response = await fetch("/api/waitlist", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, website: form.website.value, source: host }),
+        });
+        var result = await response.json().catch(function () { return {}; });
+        if (!response.ok || !result.ok) throw new Error(result.error || "Something went wrong. Please try again.");
+        form.reset();
+        msg.textContent = "You're on the list. ";
+        var link = document.createElement("a");
+        link.href = "/turning-18-checklist.pdf";
+        link.textContent = "Download the Turning 18 Checklist";
+        msg.appendChild(link);
+        msg.classList.add("ok");
+      } catch (error) {
+        msg.textContent = error.message || "Something went wrong. Please try again.";
+        msg.classList.add("err");
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>
+</body>
+</html>
