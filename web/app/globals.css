@@ -1,0 +1,49 @@
+/* Same colours and fonts as the checkthedash.com landing page. */
+:root {
+  --bg: #fdf8f0;
+  --paper: #ffffff;
+  --ink: #1f1813;
+  --ink-soft: #4a3d33;
+  --border-soft: #e5d8c0;
+  --poppy: #c9603a;
+  --poppy-deep: #a8492a;
+  --green: #2d7a55;
+  --sage-bg: #eef5e4;
+  --sage-border: #9ab88a;
+  --sage-ink: #2a3d20;
+  --error-bg: #fbe9e3;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.4rem; margin-top: 28px; }
+a { color: var(--poppy-deep); }
+.topbar { display: flex; align-items: center; justify-content: space-between; max-width: 720px; margin: 0 auto; padding: 16px; }
+.brand { font-family: var(--serif); font-weight: 700; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
+.card { background: var(--paper); border: 1px solid var(--border-soft); border-radius: 14px; padding: 24px; margin: 0 0 16px; }
+.narrow { max-width: 420px; margin: 0 auto; }
+form.stack { display: grid; gap: 14px; }
+label { display: grid; gap: 6px; font-weight: 500; }
+input, select { font: inherit; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 10px; background: #fff; color: var(--ink); }
+input:focus, select:focus { outline: 2px solid var(--poppy); outline-offset: 1px; }
+button, .button { font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 999px; padding: 10px 20px; background: var(--poppy); color: #fff; text-decoration: none; display: inline-block; text-align: center; }
+button:hover, .button:hover { background: var(--poppy-deep); }
+button:disabled { opacity: 0.6; cursor: default; }
+button.quiet { background: transparent; color: var(--poppy-deep); padding: 6px 10px; }
+button.quiet:hover { background: var(--error-bg); }
+.muted { color: var(--ink-soft); font-size: 0.95rem; }
+.error { background: var(--error-bg); border: 1px solid var(--poppy); color: var(--poppy-deep); border-radius: 10px; padding: 10px 12px; }
+.notice { background: var(--sage-bg); border: 1px solid var(--sage-border); color: var(--sage-ink); border-radius: 10px; padding: 10px 12px; }
+.row { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
+.list li:last-child { border-bottom: 0; }
+.qr { display: block; width: 200px; height: 200px; margin: 8px auto; background: #fff; }
+code.secret { display: block; word-break: break-all; background: var(--bg); padding: 8px; border-radius: 8px; font-size: 0.9rem; }
+.inline-form { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; }
+.inline-form label { flex: 1 1 160px; }
